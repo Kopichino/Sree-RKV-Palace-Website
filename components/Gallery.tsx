@@ -87,7 +87,7 @@ export function Gallery({ site, base }: { site: Site; base: string }) {
             >
               <Image
                 fill
-                sizes="(max-width: 720px) 50vw, 35vw"
+                sizes="auto, (max-width: 760px) 100vw, 50vw"
                 alt={t(m.alt)}
                 src={m.video ? poster : source(m, base)}
               />

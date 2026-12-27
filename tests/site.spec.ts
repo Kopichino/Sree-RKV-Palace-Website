@@ -70,6 +70,43 @@ test("venue highlights and direct enquiries without an on-site booking flow", as
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+test("gallery fills every grid cell in previews, full views and albums", async ({ page }) => {
+  await page.goto("/#gallery");
+  const tiles = page.locator(".tiles");
+  async function checkGrid(count: number) {
+    await expect(tiles.locator("button")).toHaveCount(count);
+    for (const width of [390, 760, 768, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      const holes = await tiles.evaluate((grid) => {
+        const style = getComputedStyle(grid);
+        const columns = style.gridTemplateColumns.split(" ").length;
+        const rows = style.gridTemplateRows.split(" ").length;
+        const box = grid.getBoundingClientRect();
+        const photos = Array.from(grid.children, (item) => item.getBoundingClientRect());
+        const missing = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < columns; c++) {
+            const x = box.left + ((c + 0.5) * box.width) / columns;
+            const y = box.top + ((r + 0.5) * box.height) / rows;
+            if (!photos.some((p) => p.left < x && p.right > x && p.top < y && p.bottom > y))
+              missing.push([r + 1, c + 1]);
+          }
+        }
+        return missing;
+      });
+      expect(holes, `${count} gallery items at ${width}px`).toEqual([]);
+    }
+  }
+  await checkGrid(10);
+  await page.getByText("View full gallery").click();
+  await checkGrid(33);
+  for (const [name, count] of Object.entries({
+    "The venue": 12, "Guest rooms": 9, Facilities: 11, Films: 1,
+  })) {
+    await page.locator(".filters").getByText(name, { exact: true }).click();
+    await checkGrid(count);
+  }
+});
 test("gallery filters, keyboard controls, touch swipe and video", async ({
   page,
 }) => {
