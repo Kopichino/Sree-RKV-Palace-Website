@@ -2,6 +2,14 @@
 
 Advertising site for SREE RKV PALACE in Kanchipuram. Visitors enquire by phone and WhatsApp. Online room bookings go to Agoda. The hall schedule and stay records are private.
 
+## Public website
+
+[View the hosted site](https://sreerkvpalace.grownrobin128.chatgpt.site)
+
+Run `npm ci` and `npm run build:public` to generate a static copy of the guest website. The command prints the output directory under `.tmp/`. Publish its contents as the web root. Only the guest page, optimized media and supporting files are included. No Supabase connection is required.
+
+The hosted copy uses the venue details from `lib/demo.json`. After changes, rebuild and republish. Changes in the private admin or pushes to GitHub do not update the hosted copy automatically. Once the custom domain is connected, run `npm run build:public -- https://sreerkvpalace.in` and republish to update the canonical URL, sitemap and social previews.
+
 ## Run locally
 
 This workstation has a live Supabase connection in the ignored `.env.local`. Run `npm run dev -- --hostname 127.0.0.1 --port 3100` and visit [RKV admin](http://127.0.0.1:3100/admin). Bookings and blocks entered here are real. If changing the port, set SITE_URL to the same origin when starting the server. For first access, select **Set or reset password**, enter your registered address and open the email link in the same browser on this computer.

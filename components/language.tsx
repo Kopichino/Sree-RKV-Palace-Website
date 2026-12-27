@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import demo from "@/lib/demo.json";
 import type { Site } from "@/lib/model";
 
@@ -149,6 +149,13 @@ const Language = createContext({
 export function useLanguage() {
   return useContext(Language);
 }
+function subscribeLanguage(onChange: () => void) {
+  window.addEventListener("rkv-language", onChange);
+  return () => window.removeEventListener("rkv-language", onChange);
+}
+function readTamil() {
+  return document.cookie.split("; ").includes("rkvLang=ta");
+}
 export function LanguageProvider({
   site,
   initial,
@@ -158,12 +165,12 @@ export function LanguageProvider({
   initial: boolean;
   children: React.ReactNode;
 }) {
-  const [ta, change] = useState(initial);
+  const ta = useSyncExternalStore(subscribeLanguage, readTamil, () => initial);
   function toggle() {
     const lang = ta ? "en" : "ta";
     document.cookie =
       "rkvLang=" + lang + "; Path=/; SameSite=Lax; Max-Age=31536000";
-    change(!ta);
+    window.dispatchEvent(new Event("rkv-language"));
   }
   function t(text: string) {
     if (!ta) return text;
