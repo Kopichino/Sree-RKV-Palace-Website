@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+supabase/.branches/
+.tmp/
+.vercel/
+*.log
+
+# Keep original, uncompressed venue media local. The site uses optimized copies.
+/public/*.jpeg
+/public/RKV_Inauguration_Video.mp4

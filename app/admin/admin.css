@@ -1,0 +1,245 @@
+.login {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(#26111298, #180f0cbe),
+    url("/demo/entrance.webp") center/cover;
+}
+.login form {
+  background: var(--paper);
+  width: min(440px, 100%);
+  padding: clamp(26px, 4vw, 55px);
+  box-shadow: 0 16px 80px #19080055;
+}
+.login h2 {
+  font-size: 52px;
+}
+.login svg,
+.admin aside > svg {
+  color: var(--bronze);
+  margin-bottom: 22px;
+}
+.login label,
+.login p,
+.admin p {
+  margin: 14px 0;
+}
+.login a,
+.login p,
+.admin p {
+  font-size: 13px;
+}
+.admin {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100svh;
+  background: #f5f0e8;
+}
+.admin aside {
+  background: var(--wine);
+  color: var(--paper);
+  padding: 40px 22px;
+}
+.admin aside > svg {
+  color: var(--gold);
+}
+.admin aside h3 {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+.admin nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 45px;
+  position: sticky;
+  top: 24px;
+}
+.admin nav button,
+.admin .tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.admin nav button:is(:hover, [aria-pressed="true"]) {
+  background: #fff2;
+}
+.workspace {
+  padding: 50px 5vw;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1250px;
+}
+.workspace-header,
+.admin .record,
+.admin .tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.workspace-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
+}
+.workspace-header h2 {
+  font-size: clamp(38px, 4.2vw, 62px);
+  margin: 5px 0;
+}
+.admin h3 {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+.admin .tools {
+  justify-content: flex-start;
+  margin: 12px 0;
+  gap: 7px;
+}
+.admin .tools button {
+  border: 1px solid var(--line);
+  min-height: 40px;
+  font-size: 13px;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+.admin .tools input {
+  width: auto;
+  flex: auto;
+  margin: 0;
+}
+.admin button:disabled {
+  opacity: 0.55;
+}
+.admin .tools button:not(.wine):hover {
+  background: var(--paper);
+}
+.admin .record {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.admin .panel,
+.summary > div {
+  background: white;
+  padding: clamp(16px, 2vw, 32px);
+  margin: 18px 0;
+  border: 1px solid #e5daca;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 13px;
+  gap: 12px;
+}
+.summary svg {
+  color: var(--bronze);
+  margin-bottom: 14px;
+}
+.summary h3 {
+  font: 400 32px Manrope;
+  margin: 4px 0;
+}
+.admin .file {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+}
+.admin .file :is(img, video) {
+  max-height: 320px;
+  width: 100%;
+}
+.admin .file label {
+  margin: 10px 0;
+}
+.admin .formgrid {
+  align-items: center;
+  gap: 20px;
+}
+.admin input[type="checkbox"] {
+  display: inline;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin: 0 6px 0 0;
+  accent-color: var(--wine);
+}
+.admin input[type="file"] {
+  cursor: pointer;
+}
+.admin input::file-selector-button {
+  margin-right: 10px;
+  font-weight: 600;
+  color: var(--wine);
+}
+.admin fieldset {
+  min-width: 0;
+}
+.admin .upload-status:not(:empty) {
+  position: sticky;
+  top: 10px;
+  padding: 14px;
+  background: var(--wine);
+  color: white;
+  z-index: 2;
+}
+.end-preview {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .admin {
+    display: block;
+  }
+  .admin aside {
+    padding: 18px;
+  }
+  .admin aside > svg {
+    display: none;
+  }
+  .admin aside h3 {
+    font-size: 23px;
+  }
+  .admin nav {
+    display: flex;
+    overflow: auto;
+    margin-top: 12px;
+    gap: 4px;
+  }
+  .admin nav button {
+    padding: 10px;
+    white-space: nowrap;
+  }
+  .workspace {
+    padding: 32px 5vw;
+  }
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary > div {
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .admin .file,
+  .admin .formgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .admin .tools input {
+    width: 100%;
+  }
+  .workspace-header h2 {
+    font-size: 36px;
+  }
+}
