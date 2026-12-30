@@ -75,7 +75,10 @@ createServer(async (req, res) => {
           user,
         })
       : send({ message: "Invalid login" }, 400);
-  if (path === "/rest/v1/rpc/read_site") return send(site);
+  if (path === "/rest/v1/rpc/read_site")
+    return req.headers.apikey === "sb_publishable_unavailable"
+      ? send({ message: "Unavailable" }, 400)
+      : send(site);
   if (req.headers.authorization !== "Bearer " + token)
     return send({ message: "Access denied" }, 401);
   if (

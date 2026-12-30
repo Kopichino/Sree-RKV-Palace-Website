@@ -23,6 +23,15 @@ export default defineConfig({
   webServer: [
     { command: "node --import tsx tests/fixture.ts", url: fixture },
     {
+      command: "npm run start -- --hostname 127.0.0.1 --port 3197",
+      url: "http://127.0.0.1:3197/admin",
+      env: {
+        SUPABASE_URL: fixture,
+        SUPABASE_PUBLISHABLE_KEY: "sb_publishable_unavailable",
+        SITE_URL: "http://127.0.0.1:3197",
+      },
+    },
+    {
       command: "npm run start -- --hostname 127.0.0.1 --port 3194",
       url: baseURL,
       env: {

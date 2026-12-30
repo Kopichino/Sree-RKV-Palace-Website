@@ -10,6 +10,7 @@ supabase/.temp/
 supabase/.branches/
 .tmp/
 .vercel/
+.netlify/
 *.log
 
 # Keep original, uncompressed venue media local. The site uses optimized copies.

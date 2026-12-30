@@ -26,13 +26,27 @@ export function guest() {
 }
 export const readSite = cache(async () => {
   if (offline) return demo;
-  const { data, error } = await guest().rpc("read_site");
+  const { data, error } = await guest()
+    .rpc("read_site")
+    .abortSignal(AbortSignal.timeout(5000));
   if (error || !data)
     throw new Error(
       "Venue content unavailable. Check Supabase configuration and seed data.",
     );
   return parseStoredSite(data);
 });
+
+// Only the guest page may fall back to bundled public content. Admin routes
+// must always use the actual database for reservations and edits.
+export const readPublicSite = cache(async () => {
+  try {
+    return await readSite();
+  } catch {
+    console.error("Venue data unavailable. Serving the bundled public gallery.");
+    return demo;
+  }
+});
+
 export async function session() {
   const jar = await cookies();
   return createServerClient(base, key, {

@@ -1,5 +1,15 @@
 # Deployment and venue administration
 
+## Netlify production setup
+
+1. Import `Kopichino/Sree-RKV-Palace-Website` from GitHub and select `main` as the production branch. Grant access to this repository only. Use the full Next.js build defined by `netlify.toml`. The separate static export omits all dashboard routes.
+2. In Netlify, set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for production builds and functions. Keep them out of Git. Use the existing venue project. Never use a service role key. The site uses Netlify's primary HTTPS address unless `SITE_URL` overrides it.
+3. In Supabase Auth add the exact public HTTPS address followed by `/admin` to the redirect list. Keep the local redirect for local use. Check password recovery and use only accounts assigned the admin role.
+4. Verify the guest page, an authorized sign-in, and the Media preview. Confirm that a signed-out request to `/api/admin` receives HTTP 401. Keep the existing website live until verification succeeds.
+5. Connect the purchased domain to Netlify, enable HTTPS, make it primary, update the Supabase Auth site URL and redirect list, and redeploy. Check the canonical URL, sitemap and the Venue indexing setting. Use the DNS records supplied by the chosen host.
+
+On the connected deployment, pushes to `main` trigger new builds. Gallery uploads use Supabase Storage. Use **Media → Preview → Publish** to update content for new page loads without a Git commit. If the public database read fails, the guest page falls back to the original bundled venue photos and details. Keep this fallback current when taking photos out of circulation. The dashboard requires a working Supabase connection.
+
 The RKV project is already provisioned for the current workstation. Skip account creation and migration for that project. The instructions below also support a fresh staging project.
 
 For first access open [the local admin page](http://127.0.0.1:3100/admin) in your usual browser. Select **Set or reset password**, enter the registered admin email and select **Send setup link**. Open the newest email link in the same browser profile while Next.js is running. Choose a unique password of at least 12 characters. The PKCE verifier is bound to the browser that requested the link. See [Supabase password recovery](https://supabase.com/docs/reference/javascript/auth-resetpasswordforemail).

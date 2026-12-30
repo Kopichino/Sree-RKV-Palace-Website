@@ -1,13 +1,13 @@
 import { cookies } from "next/headers";
 import { Venue } from "@/components/Venue";
 import { source, today } from "@/lib/model";
-import { readSite, base, offline, origin } from "@/lib/server";
+import { readPublicSite, base, offline, origin } from "@/lib/server";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await readSite(),
+  const site = await readPublicSite(),
     s = site.settings;
-  const title = s.name + " | Wedding & Event Venue in " + s.location;
+  const title = s.name + " | Wedding Hall & Rooms in " + s.location;
   const images = [
     source(
       site.media.find((m) => m.id === s.poster)!,
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 export default async function Home() {
-  const site = await readSite(),
+  const site = await readPublicSite(),
     s = site.settings;
   const structured = {
     "@context": "https://schema.org",

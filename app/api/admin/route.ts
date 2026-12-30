@@ -231,6 +231,8 @@ export async function POST(request: Request) {
         })
         .parse(input);
       const { error } = await db.auth.signInWithPassword(credentials);
+      if (error && (!error.status || error.status >= 500))
+        return fail("The sign-in service is unavailable. Please try again later.", 503);
       if (error || !(await authorized(db))) {
         if (!error) await db.auth.signOut({ scope: "local" });
         return fail("Check your administrator credentials.", 401);

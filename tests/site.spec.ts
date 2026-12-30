@@ -155,6 +155,19 @@ for (const width of [360, 768, 1280, 1920])
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
+test("the public gallery survives a failed database read without opening admin access", async ({
+  page, request,
+}) => {
+  const url = "http://127.0.0.1:3197";
+  await page.goto(url);
+  await expect(page.locator("h1")).toHaveText("SREE RKV PALACE");
+  await expect(page.locator(".tiles button")).toHaveCount(10);
+  for (const path of ["/api/admin", "/api/admin/stays"]) {
+    const response = await request.get(url + path);
+    expect(response.status()).toBe(401);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+  }
+});
 test("public inventory and reservations are closed", async ({
   page,
   request,

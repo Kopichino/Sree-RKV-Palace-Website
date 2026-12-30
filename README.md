@@ -4,6 +4,8 @@ Advertising site for SREE RKV PALACE in Kanchipuram. Visitors enquire by phone a
 
 ## Public website
 
+For a dashboard with live publishing, use the [full Next.js deployment instructions](docs/deployment.md#netlify-production-setup). The static site described below is a separate deployment. Registering a domain does not switch between the two.
+
 [View the hosted site](https://sreerkvpalace.grownrobin128.chatgpt.site)
 
 Run `npm ci` and `npm run build:public` to generate a static copy of the guest website. The command prints the output directory under `.tmp/`. Publish its contents as the web root. Only the guest page, optimized media and supporting files are included. No Supabase connection is required.
