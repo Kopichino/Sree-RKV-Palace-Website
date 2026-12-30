@@ -4,13 +4,17 @@ Advertising site for SREE RKV PALACE in Kanchipuram. Visitors enquire by phone a
 
 ## Public website
 
-For a dashboard with live publishing, use the [full Next.js deployment instructions](docs/deployment.md#netlify-production-setup). The static site described below is a separate deployment. Registering a domain does not switch between the two.
+[Live website](https://sreerkvpalace.netlify.app) · [Admin sign-in](https://sreerkvpalace.netlify.app/admin) · [Netlify deployment guide](docs/deployment.md#netlify-production-setup)
 
-[View the hosted site](https://sreerkvpalace.grownrobin128.chatgpt.site)
+Netlify builds the full Next.js app from the GitHub `main` branch. Successful builds update the website. To change the gallery, sign in, select **Media**, upload or reorder approved photos, check **Preview**, then select **Publish**. Reload the public page to see the changes. Keep private records out of the public photo library.
+
+## Separate static copy
+
+[Original static website](https://sreerkvpalace.grownrobin128.chatgpt.site)
 
 Run `npm ci` and `npm run build:public` to generate a static copy of the guest website. The command prints the output directory under `.tmp/`. Publish its contents as the web root. Only the guest page, optimized media and supporting files are included. No Supabase connection is required.
 
-The hosted copy uses the venue details from `lib/demo.json`. After changes, rebuild and republish. Changes in the private admin or pushes to GitHub do not update the hosted copy automatically. Once the custom domain is connected, run `npm run build:public -- https://sreerkvpalace.in` and republish to update the canonical URL, sitemap and social previews.
+The static copy uses the venue details from `lib/demo.json`. It requires a manual rebuild and publication. Point the business domain at the full Netlify application for dashboard updates and automatic GitHub deployments.
 
 ## Run locally
 

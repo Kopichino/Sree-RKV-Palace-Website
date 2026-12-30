@@ -14,7 +14,7 @@ The RKV project is already provisioned for the current workstation. Skip account
 
 For first access open [the local admin page](http://127.0.0.1:3100/admin) in your usual browser. Select **Set or reset password**, enter the registered admin email and select **Send setup link**. Open the newest email link in the same browser profile while Next.js is running. Choose a unique password of at least 12 characters. The PKCE verifier is bound to the browser that requested the link. See [Supabase password recovery](https://supabase.com/docs/reference/javascript/auth-resetpasswordforemail).
 
-The hosted Auth site URL is currently http://127.0.0.1:3100. On deployment add the exact HTTPS /admin URL to Supabase Auth redirect URLs and update the site origin in both Supabase and SITE_URL. The built-in mail service only supports authorized team addresses and has delivery limits. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) for production.
+The hosted Auth site URL is https://sreerkvpalace.netlify.app. Password recovery allows the exact hosted /admin path and the existing local addresses. When changing domains, add the new HTTPS /admin URL to Supabase Auth redirect URLs and update the site origin in both Supabase and Netlify. The built-in mail service only supports authorized team addresses and has delivery limits. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) if you need password recovery for other addresses.
 
 ## 1. Prepare Supabase
 
